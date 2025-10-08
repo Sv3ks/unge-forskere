@@ -18,8 +18,10 @@ def test_image(path, showlayers=False):
     #canny = cv2.Canny(thresh, 100, 200)
     final = cv2.cvtColor(thresh, cv2.COLOR_GRAY2BGR)
 
+    print('Performing OCR...')
     result = reader.readtext(final)
 
+    print('Detected text:')
     for (bbox, text, prob) in result:
         print(f'{text} - {prob:.2f}')
         if re.match(r'\b(0[1-9]|[12][0-9]|3[01])([/.])(0[1-9]|1[0-2])\2(\d{2}|\d{4})\b',text):
@@ -31,6 +33,7 @@ def test_image(path, showlayers=False):
         else:
             drawBox(final, bbox, text, prob, (0,0,255))
 
+    print('Displaying image...')
     if showlayers:
         cv2.imshow('image',image)
         cv2.imshow('gray',gray)
